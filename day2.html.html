@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inferno Pass Verification</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #000000 20%, #330000 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #ff2a2a;
+      margin-bottom: 0.3em;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    h2 {
+      font-size: 1.3em;
+      margin-bottom: 1em;
+      color: #fff;
+    }
+    .status {
+      background: #111;
+      border: 2px solid #ff2a2a;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #ff2a2a66;
+    }
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.9em;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="status">
+    <h1>✅ Valid Inferno 2025 Pass</h1>
+    <h2 id="passtype">Day 1 Entry Pass</h2>
+    <p>Venue: Gian Sagar Medical College & Hospital</p>
+    <p>Verified by Organising Committee</p>
+  </div>
+  <footer>© Inferno 2025 | Gian Sagar Medical College</footer>
+
+  <script>
+    // detect page name to adjust title automatically
+    const passTypes = {
+      'day1.html': 'Day 1 Entry Pass',
+      'day2.html': 'Day 2 Entry Pass',
+      'night1.html': 'Night Pass – Day 1',
+      'night2.html': 'Night Pass – Day 2'
+    };
+    const file = window.location.pathname.split('/').pop();
+    if (passTypes[file]) {
+      document.getElementById('passtype').innerText = passTypes[file];
+    }
+  </script>
+</body>
+</html>
